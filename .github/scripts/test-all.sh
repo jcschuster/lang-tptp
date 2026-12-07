@@ -23,7 +23,7 @@ check() {
 }
 
 check "LICENSE and NOTICE copies match" bash -c \
-  'for p in tree-sitter-tptp codemirror-lang-tptp monaco-tptp; do
+  'for p in tree-sitter-tptp codemirror-lang-tptp monaco-tptp textmate-tptp; do
      cmp LICENSE "packages/$p/LICENSE" && cmp NOTICE "packages/$p/NOTICE" || exit 1
    done'
 check "generated files are current" bash -c 'cd gen && mix lang_tptp.gen --check'

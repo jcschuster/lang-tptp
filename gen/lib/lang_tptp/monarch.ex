@@ -55,9 +55,8 @@ defmodule LangTptp.Monarch do
           vocabulary.defined_predicate_values() ++ vocabulary.defined_proposition_values()
       )
 
-    dollar_keywords = Enum.filter(ir.keywords, &String.starts_with?(&1, "$"))
-    source_keywords = ~w(inference introduced file)
-    check_keywords!(ir, dollar_keywords, source_keywords)
+    %{statement: statement_keywords, dollar: dollar_keywords, source: source_keywords} =
+      keywords!(ir)
 
     whitespace = ~s|{ include: "@whitespace" }|
 
@@ -83,7 +82,7 @@ defmodule LangTptp.Monarch do
     states = [
       root: [
         whitespace,
-        ~s|[/(?:#{Enum.join(@statement_keywords, "|")})(?=\\s*\\()/, #{q(lit.("fof"))}, "@statementOpen"]|,
+        ~s|[/(?:#{Enum.join(statement_keywords, "|")})(?=\\s*\\()/, #{q(lit.("fof"))}, "@statementOpen"]|,
         ~s|[/include(?=\\s*\\()/, #{q(lit.("include"))}, "@include"]|,
         ~s|[/\\./, #{q(lit.("."))}]|
       ],
@@ -156,18 +155,32 @@ defmodule LangTptp.Monarch do
     """
   end
 
-  # The words Monarch treats specially must be the words the grammar uses.
-  defp check_keywords!(ir, dollar_keywords, source_keywords) do
-    expected = Enum.sort(@statement_keywords ++ ["include"] ++ dollar_keywords ++ source_keywords)
+  @doc """
+  The keywords the regex-based targets treat specially, besides `include`: statement
+  keywords, `$`-keywords, and the words that open a source term. Raises unless they
+  are exactly the words the grammar uses.
+  """
+  @spec keywords!(IR.t()) :: %{statement: [binary()], dollar: [binary()], source: [binary()]}
+  def keywords!(%IR{} = ir) do
+    keywords = %{
+      statement: @statement_keywords,
+      dollar: Enum.filter(ir.keywords, &String.starts_with?(&1, "$")),
+      source: ~w(inference introduced file)
+    }
+
+    expected = Enum.sort(["include" | Enum.concat(Map.values(keywords))])
 
     if expected != ir.keywords do
       raise ArgumentError,
-            "LangTptp.Monarch knows the keywords #{inspect(expected)}, the grammar uses #{inspect(ir.keywords)}"
+            "the regex targets know the keywords #{inspect(expected)}, the grammar uses #{inspect(ir.keywords)}"
     end
+
+    keywords
   end
 
-  # A statement name: <atomic_word> or <integer>.
-  defp name_regex(ir) do
+  @doc "A JS regex for a statement name: `<atomic_word>` or `<integer>`."
+  @spec name_regex(IR.t()) :: binary()
+  def name_regex(ir) do
     Enum.map_join(~w(lower_word single_quoted integer), "|", &Re.to_js(Map.fetch!(ir.tokens, &1)))
   end
 

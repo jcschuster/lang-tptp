@@ -1,0 +1,41 @@
+{
+  "name": "textmate-tptp",
+  "version": "0.2.0",
+  "description": "TPTP TextMate grammar, generated from the TPTP SyntaxBNF",
+  "type": "module",
+  "exports": {
+    "./tptp.tmLanguage.json": "./tptp.tmLanguage.json"
+  },
+  "files": [
+    "tptp.tmLanguage.json",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jcschuster/lang-tptp.git",
+    "directory": "packages/textmate-tptp"
+  },
+  "author": {
+    "name": "Johannes Schuster",
+    "email": "johannes.c.schuster@proton.me",
+    "url": "https://jcschuster.de"
+  },
+  "license": "MIT",
+  "tptp": {
+    "bnf": "10.0.0.1"
+  },
+  "keywords": [
+    "textmate",
+    "tmlanguage",
+    "shiki",
+    "vscode",
+    "tptp"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The three packages share one version. With no argument, prints it, and fails if any
+# The packages share one version. With no argument, prints it, and fails if any
 # file disagrees; with one, sets it everywhere. Run from anywhere in the repository:
 #
 #     .github/scripts/version.sh          # prints e.g. 0.1.0
@@ -15,7 +15,7 @@ versions() {
   echo "$ts/tree-sitter.json $(jq -r .metadata.version "$ts/tree-sitter.json")"
   echo "$ts/CMakeLists.txt $(sed -nE 's/^ *VERSION "([^"]+)".*/\1/p' "$ts/CMakeLists.txt")"
   echo "$ts/Makefile $(sed -nE 's/^VERSION := (.*)$/\1/p' "$ts/Makefile")"
-  for package in codemirror-lang-tptp monaco-tptp; do
+  for package in codemirror-lang-tptp monaco-tptp textmate-tptp; do
     echo "packages/$package/package.json $(jq -r .version "packages/$package/package.json")"
   done
 }
@@ -43,7 +43,7 @@ fi
 # which would otherwise be stale and fail the generated check.
 (cd "$ts" && tree-sitter version "$new" >&2 && tree-sitter generate >&2)
 
-for package in codemirror-lang-tptp monaco-tptp; do
+for package in codemirror-lang-tptp monaco-tptp textmate-tptp; do
   sed -i -E "0,/\"version\": \"[^\"]+\"/s//\"version\": \"$new\"/" "packages/$package/package.json"
 done
 

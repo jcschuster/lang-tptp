@@ -1,13 +1,21 @@
 # Changelog
 
-All notable changes to `tree-sitter-tptp`, `codemirror-lang-tptp` and `monaco-tptp` are
-recorded here. The three packages share one version and are released together. The
-format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
-follow [semantic versioning](https://semver.org/spec/v2.0.0.html) over what the packages
-expose: node names and queries, the exported JavaScript API, and Monaco token classes.
+All notable changes to `tree-sitter-tptp`, `codemirror-lang-tptp`, `monaco-tptp` and
+`textmate-tptp` are recorded here. The packages share one version and are released
+together. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow [semantic versioning](https://semver.org/spec/v2.0.0.html) over what
+the packages expose: node names and queries, the exported JavaScript API, Monaco token classes and
+TextMate scopes.
 
 The TPTP BNF a release was generated from is recorded in each package's `package.json`
 under `tptp.bnf`; it moves when TPTP moves, not when these packages do.
+
+## [Unreleased]
+
+### Added
+
+- `textmate-tptp`: a TextMate grammar (`tptp.tmLanguage.json`), generated like the
+  Monarch tokenizer and with the same highlight categories.
 
 ## [0.2.0] - 2026-11-19
 

@@ -8,6 +8,7 @@ defmodule Mix.Tasks.LangTptp.Gen do
     * `packages/tree-sitter-tptp/grammar.js` and `queries/highlights.scm`
     * `packages/codemirror-lang-tptp/src/tptp.grammar` and `src/highlight.ts`
     * `packages/monaco-tptp/src/monarch.ts`
+    * `packages/textmate-tptp/tptp.tmLanguage.json`
     * the `"tptp": {"bnf": …}` field of each package's `package.json`
 
   Run it from `gen/`:

@@ -1,6 +1,7 @@
 # The highlight table: one mapping from BNF symbols to categories, from which
 # `LangTptp.Highlights` renders `highlights.scm` (tree-sitter), `highlight.ts`
-# (Lezer styleTags) and the token classes of `monarch.ts`.
+# (Lezer styleTags), the token classes of `monarch.ts` and the scopes of
+# `tptp.tmLanguage.json`.
 #
 # `targets` names each category per target:
 #
@@ -9,6 +10,8 @@
 #     is Neovim's name, which Zed falls back from to `keyword`.
 #   * lezer — a tag from `@lezer/highlight`, written without the `t.` prefix.
 #   * monarch — a Monaco token class.
+#   * textmate — a TextMate scope, without the `.tptp` suffix. `comment` gets
+#     `.line.percentage` or `.block` appended.
 #
 # `nodes` maps a visible nonterminal or token to a category. `"parent > child"`
 # applies only to a child directly under that parent, and is listed before the
@@ -21,23 +24,40 @@
 
 %{
   targets: %{
-    keyword: %{tree_sitter: "keyword", lezer: "keyword", monarch: "keyword"},
-    role: %{tree_sitter: "keyword.modifier", lezer: "modifier", monarch: "type"},
-    label: %{tree_sitter: "label", lezer: "labelName", monarch: "tag"},
-    variable: %{tree_sitter: "variable", lezer: "variableName", monarch: "variable"},
-    function: %{tree_sitter: "function", lezer: "function(variableName)", monarch: "identifier"},
-    constant: %{tree_sitter: "constant", lezer: "constant(variableName)", monarch: "identifier"},
-    type: %{tree_sitter: "type", lezer: "typeName", monarch: "type.identifier"},
-    builtin: %{tree_sitter: "function.builtin", lezer: "standard(variableName)", monarch: "predefined"},
-    builtin_type: %{tree_sitter: "type.builtin", lezer: "standard(typeName)", monarch: "predefined"},
-    system: %{tree_sitter: "function.macro", lezer: "special(variableName)", monarch: "annotation"},
-    string: %{tree_sitter: "string", lezer: "string", monarch: "string"},
-    path: %{tree_sitter: "string.special.path", lezer: "special(string)", monarch: "string"},
-    number: %{tree_sitter: "number", lezer: "number", monarch: "number"},
-    operator: %{tree_sitter: "operator", lezer: "logicOperator", monarch: "operator"},
-    bracket: %{tree_sitter: "punctuation.bracket", lezer: "bracket", monarch: "delimiter.bracket"},
-    delimiter: %{tree_sitter: "punctuation.delimiter", lezer: "separator", monarch: "delimiter"},
-    comment: %{tree_sitter: "comment", lezer: "comment", monarch: "comment"}
+    keyword: %{tree_sitter: "keyword", lezer: "keyword", monarch: "keyword",
+      textmate: "keyword.other"},
+    role: %{tree_sitter: "keyword.modifier", lezer: "modifier", monarch: "type",
+      textmate: "storage.modifier"},
+    label: %{tree_sitter: "label", lezer: "labelName", monarch: "tag",
+      textmate: "entity.name.label"},
+    variable: %{tree_sitter: "variable", lezer: "variableName", monarch: "variable",
+      textmate: "variable.other"},
+    function: %{tree_sitter: "function", lezer: "function(variableName)", monarch: "identifier",
+      textmate: "entity.name.function"},
+    constant: %{tree_sitter: "constant", lezer: "constant(variableName)", monarch: "identifier",
+      textmate: "constant.other"},
+    type: %{tree_sitter: "type", lezer: "typeName", monarch: "type.identifier",
+      textmate: "entity.name.type"},
+    builtin: %{tree_sitter: "function.builtin", lezer: "standard(variableName)", monarch: "predefined",
+      textmate: "support.function"},
+    builtin_type: %{tree_sitter: "type.builtin", lezer: "standard(typeName)", monarch: "predefined",
+      textmate: "support.type"},
+    system: %{tree_sitter: "function.macro", lezer: "special(variableName)", monarch: "annotation",
+      textmate: "entity.name.function.macro"},
+    string: %{tree_sitter: "string", lezer: "string", monarch: "string",
+      textmate: "string.quoted.double"},
+    path: %{tree_sitter: "string.special.path", lezer: "special(string)", monarch: "string",
+      textmate: "string.quoted.single.path"},
+    number: %{tree_sitter: "number", lezer: "number", monarch: "number",
+      textmate: "constant.numeric"},
+    operator: %{tree_sitter: "operator", lezer: "logicOperator", monarch: "operator",
+      textmate: "keyword.operator"},
+    bracket: %{tree_sitter: "punctuation.bracket", lezer: "bracket", monarch: "delimiter.bracket",
+      textmate: "punctuation.section.bracket"},
+    delimiter: %{tree_sitter: "punctuation.delimiter", lezer: "separator", monarch: "delimiter",
+      textmate: "punctuation.separator"},
+    comment: %{tree_sitter: "comment", lezer: "comment", monarch: "comment",
+      textmate: "comment"}
   },
   nodes: [
     {"formula_role", :role},

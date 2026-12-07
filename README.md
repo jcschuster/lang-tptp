@@ -8,8 +8,9 @@ Editor language support for [TPTP](https://tptp.org), generated from the TPTP Wo
 | [`tree-sitter-tptp`](packages/tree-sitter-tptp) | Zed, Neovim, Helix, and anything else that loads tree-sitter grammars |
 | [`codemirror-lang-tptp`](packages/codemirror-lang-tptp) | CodeMirror 6 |
 | [`monaco-tptp`](packages/monaco-tptp) | Monaco |
+| [`textmate-tptp`](packages/textmate-tptp) | VS Code, Shiki, and anything else that loads TextMate grammars |
 
-The three packages share one version; see [CHANGELOG.md](CHANGELOG.md).
+The packages share one version; see [CHANGELOG.md](CHANGELOG.md).
 
 ## Working on it
 
@@ -29,7 +30,7 @@ are its output and are committed. Hand-written parts are listed in each package'
 ## Releasing
 
 A release is a merged pull request labelled `release`: `release.yml` then publishes the
-three packages to npm and creates the GitHub release `vX.Y.Z` (with
+packages to npm and creates the GitHub release `vX.Y.Z` (with
 `tree-sitter-tptp.wasm`), using the version's CHANGELOG section as release notes.
 
 - **New `tptp` on Hex:** `tptp.yml` checks nightly and opens the pull request itself, with
