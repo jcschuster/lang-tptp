@@ -12,6 +12,8 @@ under `tptp.bnf`; it moves when TPTP moves, not when these packages do.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
 ### Added
 
 - `textmate-tptp`: a TextMate grammar (`tptp.tmLanguage.json`), generated like the
@@ -34,10 +36,10 @@ under `tptp.bnf`; it moves when TPTP moves, not when these packages do.
   - `<sq_char>` (`:::`) changed
   - `<unsigned_integer>` (`:::`) changed
   - `<unsigned_real>` (`:::`) changed
-  The BNF records what changed:
+    The BNF records what changed:
 
   ```text
-  
+
   ```
 
 ## [0.1.3] - 2026-11-12
@@ -56,7 +58,7 @@ under `tptp.bnf`; it moves when TPTP moves, not when these packages do.
   The BNF records what changed:
 
   ```text
-  
+
   ```
 
 ## [0.1.1] - 2026-10-20
