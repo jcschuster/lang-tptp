@@ -117,7 +117,7 @@ jobs:
             fi
             echo
             if [ -n "$VERSION" ]; then
-              echo "It bumps the packages to $VERSION, a $BUMP release, with a CHANGELOG section quoting the BNF's own notes. **Merging this publishes \`tree-sitter-tptp\`, \`codemirror-lang-tptp\` and \`monaco-tptp\` $VERSION to npm and creates the GitHub release \`v$VERSION\`.** Edit the CHANGELOG section here before merging; it becomes the release notes."
+              echo "It bumps the packages to $VERSION, a $BUMP release, with a CHANGELOG section quoting the BNF's own notes. **Merging this publishes \`tree-sitter-tptp\`, \`codemirror-lang-tptp\`, \`monaco-tptp\` and \`textmate-tptp\` $VERSION to npm and creates the GitHub release \`v$VERSION\`.** Edit the CHANGELOG section here before merging; it becomes the release notes."
             else
               echo "No generated file changes, so this releases nothing."
             fi

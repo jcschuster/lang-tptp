@@ -21,6 +21,7 @@ regenerate the committed `src/` (or run `pnpm generate` from the repository root
 | `LangTptp.TreeSitter` | IR → `grammar.js` |
 | `LangTptp.Lezer` | IR → `tptp.grammar` |
 | `LangTptp.Monarch` | token layer → `monarch.ts` |
-| `LangTptp.Highlights` | `categories.exs` → `highlights.scm`, `highlight.ts`, Monarch classes |
+| `LangTptp.TextMate` | token layer → `tptp.tmLanguage.json` |
+| `LangTptp.Highlights` | `categories.exs` → `highlights.scm`, `highlight.ts`, Monarch classes, TextMate scopes |
 
 Each back-end lists its departures from a mechanical translation; the Mix task prints them.

@@ -6,6 +6,7 @@ defmodule LangTptp do
                                     ├─► LangTptp.TreeSitter → grammar.js
                                     ├─► LangTptp.Lezer      → tptp.grammar
                                     ├─► LangTptp.Monarch    → monarch.ts
+                                    ├─► LangTptp.TextMate   → tptp.tmLanguage.json
                                     └─► LangTptp.Highlights → highlights.scm, highlight.ts
 
   `outputs/1` renders every generated file; `mix lang_tptp.gen` writes them or,
@@ -16,9 +17,10 @@ defmodule LangTptp do
   alias LangTptp.IR
   alias LangTptp.Lezer
   alias LangTptp.Monarch
+  alias LangTptp.TextMate
   alias LangTptp.TreeSitter
 
-  @packages ~w(tree-sitter-tptp codemirror-lang-tptp monaco-tptp)
+  @packages ~w(tree-sitter-tptp codemirror-lang-tptp monaco-tptp textmate-tptp)
 
   @doc "The repository root (the parent of `gen/`)."
   @spec root() :: Path.t()
@@ -44,7 +46,8 @@ defmodule LangTptp do
       {"packages/codemirror-lang-tptp/src/tptp.grammar", Lezer.render(ir)},
       {"packages/codemirror-lang-tptp/src/highlight.ts",
        Highlights.render_lezer(table, ir, &Lezer.name(ir, &1))},
-      {"packages/monaco-tptp/src/monarch.ts", Monarch.render(ir, table)}
+      {"packages/monaco-tptp/src/monarch.ts", Monarch.render(ir, table)},
+      {"packages/textmate-tptp/tptp.tmLanguage.json", TextMate.render(ir, table)}
     ] ++
       for package <- @packages do
         path = Path.join(["packages", package, "package.json"])
@@ -58,7 +61,8 @@ defmodule LangTptp do
     [
       {"tree-sitter", TreeSitter.departures()},
       {"Lezer", Lezer.departures(ir)},
-      {"Monarch", Monarch.departures()}
+      {"Monarch", Monarch.departures()},
+      {"TextMate", TextMate.departures()}
     ]
   end
 

@@ -18,7 +18,14 @@ defmodule LangTptp.Highlights do
   @type selector :: {binary() | nil, binary()}
 
   @type t :: %{
-          targets: %{category() => %{tree_sitter: binary(), lezer: binary(), monarch: binary()}},
+          targets: %{
+            category() => %{
+              tree_sitter: binary(),
+              lezer: binary(),
+              monarch: binary(),
+              textmate: binary()
+            }
+          },
           nodes: [{selector(), category()}],
           literals: %{binary() => category()}
         }
@@ -107,7 +114,7 @@ defmodule LangTptp.Highlights do
   def literal_category(table, spelling), do: Map.fetch!(table.literals, spelling)
 
   @doc "The name of a category for one target."
-  @spec target(t(), category(), :tree_sitter | :lezer | :monarch) :: binary()
+  @spec target(t(), category(), :tree_sitter | :lezer | :monarch | :textmate) :: binary()
   def target(table, category, which),
     do: table.targets |> Map.fetch!(category) |> Map.fetch!(which)
 

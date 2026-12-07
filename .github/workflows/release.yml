@@ -91,7 +91,7 @@ jobs:
               printf "//registry.npmjs.org/:_authToken=%s\n" "$NPM_TOKEN" > "$RUNNER_TEMP/.npmrc"
               export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc"
             fi
-            for package in tree-sitter-tptp codemirror-lang-tptp monaco-tptp; do
+            for package in tree-sitter-tptp codemirror-lang-tptp monaco-tptp textmate-tptp; do
               # Asked from outside the workspace, whose devEngines npm would refuse.
               if (cd "$RUNNER_TEMP" && npm view "$package@$VERSION" version) >/dev/null 2>&1; then
                 echo "$package@$VERSION is already on npm"
@@ -103,7 +103,7 @@ jobs:
             # npm can accept a publish and still hold the version back, for review or as
             # a staged version (tree-sitter-tptp 0.1.0 went live 11 minutes after the
             # publish). Say so, rather than report a release nobody can install yet.
-            for package in tree-sitter-tptp codemirror-lang-tptp monaco-tptp; do
+            for package in tree-sitter-tptp codemirror-lang-tptp monaco-tptp textmate-tptp; do
               live=false
               for _ in $(seq 12); do
                 if (cd "$RUNNER_TEMP" && npm view --prefer-online "$package@$VERSION" version) >/dev/null 2>&1; then

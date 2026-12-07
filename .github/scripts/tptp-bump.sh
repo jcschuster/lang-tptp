@@ -77,7 +77,8 @@ generated_files=(':!packages/tree-sitter-tptp/grammar.js' ':!packages/tree-sitte
   ':!packages/tree-sitter-tptp/queries/highlights.scm'
   ':!packages/codemirror-lang-tptp/src/tptp.grammar'
   ':!packages/codemirror-lang-tptp/src/highlight.ts'
-  ':!packages/monaco-tptp/src/monarch.ts' ':!CHANGELOG.md' ':!gen/mix.lock'
+  ':!packages/monaco-tptp/src/monarch.ts'
+  ':!packages/textmate-tptp/tptp.tmLanguage.json' ':!CHANGELOG.md' ':!gen/mix.lock'
   ':!**/package.json' ':!pnpm-lock.yaml')
 
 rules() { grep -oE '^<[A-Za-z0-9_]+>' "$1" | tr -d '<>' | sort -u; }
