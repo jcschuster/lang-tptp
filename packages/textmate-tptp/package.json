@@ -1,6 +1,6 @@
 {
   "name": "textmate-tptp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "TPTP TextMate grammar, generated from the TPTP SyntaxBNF",
   "type": "module",
   "exports": {
@@ -22,7 +22,7 @@
   },
   "license": "MIT",
   "tptp": {
-    "bnf": "10.0.0.1"
+    "bnf": "10.0.0.2"
   },
   "keywords": [
     "textmate",
